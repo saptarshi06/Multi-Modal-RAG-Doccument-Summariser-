@@ -5,12 +5,6 @@ import pandas as pd
 from PIL import Image
 import io
 
-from credentials import API_KEY
-# Configure API Key
-
-genai.configure(api_key=API_KEY)
-model = genai.GenerativeModel('gemini-2.5-flash')
-
 def setup_model(api_key):
     """Configures the Gemini API with the user-provided key."""
     genai.configure(api_key=api_key)
@@ -42,8 +36,9 @@ def get_file_content(uploaded_file):
         return f"Error processing file: {str(e)}"
     return None
 
-def generate_ai_response(content, user_prompt, is_summary=False):
+def generate_ai_response(model, content, user_prompt, is_summary=False):
     """Sends content to Gemini and returns the text response."""
+    
     if is_summary:
         full_prompt = f"Summarize the following content professionally and concisely:\n\n{content}"
     else:
